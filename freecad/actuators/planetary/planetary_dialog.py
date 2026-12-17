@@ -448,7 +448,8 @@ class PlanetaryDialog(QDialog):
         self.ui.planet_contact_pressure.set_pa_value(planet_contact_pressure)
 
         ring_contact_pressure = math.sqrt(
-            ring_tangential_load * (1 + planetary.ring_teeth / planetary.sun_teeth) /
+            # internal mesh: curvature sum 1/r_planet - 1/r_ring, so (1 - z_planet/z_ring)
+            ring_tangential_load * (1 - planetary.planet_teeth / planetary.ring_teeth) /
             ((module / 1000) * planetary.planet_teeth * (fwe / 1000) * math.pi)
         ) * material_factor * tooth_shape_factor
         self.ui.ring_contact_pressure.set_pa_value(ring_contact_pressure)
